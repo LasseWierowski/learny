@@ -1,0 +1,656 @@
+# Learny – kompletter Projektplan für eine KI-Lern-App im TikTok-Stil
+
+**Bottom line up front:** Das Konzept ist marktreif und hat einen klaren USP – **Nutzer-definierte Themen + KI-generierter Multi-Format-Feed + Lern-optimierter Algorithmus** gibt es im Consumer-Markt noch nicht (nur 5Mins.ai spielt ähnlich, aber B2B). Der Name "Learny" sollte **vor Launch ersetzt werden** – mindestens vier aktive App-Store-Apps tragen ihn bereits, alle relevanten Domains (.com/.app/.io/.ai/.tech/.page/.one) sind belegt, Markenkollision mit *Learny Land S.L.* sehr wahrscheinlich. Tech-Stack für Solo-Dev + Claude Code: **Next.js 16 + Supabase + Drizzle + Gemini 2.5 Flash-Lite (Primary-LLM) + Claude Haiku 4.5 (Quality-Fallback) + Flux 2 Schnell mit Style-LoRA + pgvector**. Realistische Content-Kosten pro Thema mit Caching + Batch + Stock-First-Strategie: **≈ $0.20–0.70 pro 50-Item-Thema**. MVP ist in **4 Wochen** bei disziplinierter Scope-Kontrolle lauffähig.
+
+---
+
+## 1. Marktanalyse: Wer lernt wie – und warum Learny eine Lücke trifft
+
+Der EdTech-Markt ist durch Duolingo (135 Mio MAU, Q3/2025 SEC 8-K) und Gauth/ByteDance (200 Mio Nutzer) milliardenschwer bewiesen – aber strukturell blind für drei Dinge.
+
+**Kuratierte Kataloge blockieren Nischen-Neugier.** Imprint (illustrierte Karten, 87–125 USD/Jahr, Trustpilot 1.9/5 trotz iOS 4.8), Blinkist (7.500 Buch-Summaries), Brilliant (interaktive STEM, ~10 Mio Nutzer, 24,99 USD/Mo) und Uptime (5-Min-"Knowledge Hacks", 16 Mio USD Seed) liefern nur, was Redaktion oder Lizenz-Deals gerade hergeben. Wer "Römische Militärtaktik" oder "Mycelium-Netzwerke" lernen will, landet bei ChatGPT – nicht bei einer Lern-App. **User-generated Topics + On-Demand-AI-Content schließen genau diese Lücke.** Gauth hat mit genau dieser Logik (jedes Homework-Problem wird zur Lesson) 200 Mio Nutzer geholt.
+
+**Format-Monokultur ermüdet.** Jede App hat EIN dominantes Format: Imprint illustrierte Karten, Blinkist Audio-Summaries, Brilliant Quizze, Anki Flashcards, Duolingo Mini-Übungen. Die Lernwissenschaft ist aber eindeutig – **Interleaving verschiedener Formate schlägt Monokultur** (Rohrer 2015, Dunlosky 2013). Niemand mischt Fakten, Quiz, Storytelling und Visuals dynamisch für den gleichen User.
+
+**Passivität statt Serendipity.** Alle Apps zwingen in Kurs-Logik ("Kapitel 1 → 2 → 3") oder Suche. TikTok hat bewiesen, dass ein unendlicher algorithmisch kuratierter Feed 10× engagender ist. **Nur 5Mins.ai macht echten Feed (B2B, Corporate L&D, Kunden: Dropbox, GSK, HP, 95% Completion vs. 5% klassisches LMS) – Consumer-Feed mit User-Topics existiert nicht.**
+
+| Dimension | Imprint | Blinkist | Brilliant | Duolingo | 5Mins.ai | Anki | **Learny** |
+|---|---|---|---|---|---|---|---|
+| User-definierte Topics | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ manuell | ✅ |
+| TikTok-Feed-UX | ❌ | ❌ | ❌ | ❌ | ✅ (B2B) | ❌ | ✅ |
+| KI-generierter Content | teils | Pro-Tier | ❌ | Max-Tier | teils | ❌ | ✅ Kern |
+| Multi-Format Rotation | teils | ❌ | ❌ | ❌ | teils | ❌ | ✅ Kern |
+| Spaced Repetition | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ Gold-Std | ✅ FSRS-6 |
+
+**Positionierungssatz:** *"Learny ist TikTok für selbst gewählte Lernthemen – tippe ein Thema ein, die KI liefert einen endlosen Multi-Format-Feed; der Algorithmus lernt, was bei dir hängenbleibt."*
+
+**Fünf USP-Thesen, die Learny verteidigen kann:**
+1. **User bestimmt den Lehrplan** – Long-Tail-Themen, die kein Katalog abdeckt
+2. **Gleiches Thema, wechselnde Formate** – lernwissenschaftlich fundierte Format-Rotation
+3. **Feed-First, Course-Never** – Gen-Z-native UX
+4. **Algorithmus optimiert Retention × Learning Outcome** – unterscheidet Learny von "AI Slop"-Apps wie Sora oder Meta Vibes
+5. **Trust-Layer** – sichtbare Quellen, Faktencheck, fair-priced Free-Tier
+
+**Zwei ernste Risiken:** OpenAI/Meta/YouTube können einen KI-Feed schnell launchen (Sora-App wurde aber bereits März 2026 eingestellt – $15M/Tag Kosten vs. $2.1M Revenue). ByteDance könnte Gauth zum Feed erweitern. **Learnys Moat muss EdTech-Domänen-Wissen sein**: Retention-Ranking, FSRS-Integration, Faktencheck – Dinge, die generische Entertainment-Feeds nicht haben.
+
+## 2. Namens-Check: "Learny" ist strategisch verbrannt
+
+Die Recherche zeigt ein klares Bild – **Name ersetzen, bevor Code entsteht**.
+
+**Apple App Store**: Mindestens vier aktive "Learny"-Apps im Bildungssegment – besonders "Learny: Daily Microlearning" (ES TU SEO LLC, ID 6741203499) ist **konzeptionell gefährlich nah**. Dazu Emanuel Schmachers AI-Flashcard-"Learny" (AT/DE), "Learny: 10x faster learning" (UK), Auchan Learny (Corporate), Learny Land (>20 Kinder-Lern-Apps, award-winning). ASO wird unmöglich, User-Verwechslung garantiert.
+
+**Domains**: `learny.com`/`.app`/`.io`/`.ai`/`.tech`/`.page`/`.one`/`.online` sind alle belegt oder Premium-Preis. Nur `getlearny.com` und `uselearny.com` wären vermutlich frei – aber "get/use"-Präfix signalisiert "Name nicht bekommen".
+
+**Markenrecht**: Bei vier kommerziellen Nutzungen im EdTech-Raum ist **Nizza-Klassen-9/41-Kollision sehr wahrscheinlich**, insbesondere über Learny Land S.L. (EUIPO-Pflicht-Check vor Launch). Zusätzlich: Learney (UK, Knowledge-Graph-Lernplattform), Lerny AI (850 Users), Learnyst, Learnn, Learnie, Learnt.ai – der Learn-Stamm ist maximal überfischt.
+
+**Empfehlung: Vor dem ersten Commit umbenennen.** Top-3 alternative Richtungen zum Prüfen:
+1. **Topicly** – kommuniziert das USP (User wählt Topic), ASO-Keyword-freundlich
+2. **Loopa** – referenziert Lern-Loop (Spaced Repetition + Feed)
+3. **Curio** – lateinisch "Neugier", ownable, sympathisch
+
+Budget für sauberen Launch: **5–15 k USD** für TM-Anwalt (tmsearch.uspto.gov, euipo.europa.eu) + Premium-Domain + Handle-Reservierung. Im Folgenden nutze ich weiter "Learny" als Arbeitstitel – der Plan ist namens-agnostisch.
+
+## 3. Feature-Set und MVP-Scope
+
+Die Versuchung, ein Feature-Monster zu bauen, ist bei dieser Produktidee riesig. Harte Disziplin: **MVP = Feed funktioniert + ein Thema funktioniert + ein User kommt zurück**. Alles andere ist V2.
+
+**MVP-Must (Phase 1, Wochen 1–4):**
+- Email-Magic-Link-Auth (Supabase Auth)
+- Onboarding: User wählt 3 Seed-Themen aus vorgeschlagenen + kann eigenes Thema per Freitext hinzufügen
+- Topic-Management-Screen (Liste hinzufügen/pausieren/löschen)
+- Feed-View: vertikal-swipebar, drei Content-Formate (Fakten-Karte, Quiz-Karte, Mini-Story à 150 Wörter)
+- Content-Pipeline: Thema → 5 Items synchron (First-Taste) + 45 Items Batch-Queue
+- Interaktionen: Swipe, Like, Save, "Zeig mehr davon" / "Weniger davon"
+- Basis-Algorithmus: Content-Based + ε-greedy + FSRS-Due-Bonus (siehe §5)
+- Streak-Counter + Tagesziel (5/10/20 Items)
+- Minimales Profil: Themen, Streak, gespeicherte Items
+
+**V2 (Phase 2, Wochen 5–10):**
+- Bilder im Feed (Stock-first, dann Flux 2 Schnell mit Style-LoRA)
+- Deep-Dive-Format (300-Wort-Mini-Essay) und Visual Explainer
+- TTS-Autoplay auf Swipe (ElevenLabs oder OpenAI TTS)
+- Quiz-Ergebnis-Analytics pro Thema
+- Share-Link (Item als OG-Card teilbar → Viral-Loop)
+- Premium-Paywall: unlimited Themen + Stimme wählbar + priorisierte Generierung
+
+**V3 (Monate 3–6):**
+- React-Native-App via Expo SDK 55
+- Collaborative Filtering (braucht ≥100 DAU)
+- Social Features: Themen-Communities, Shared Saved-Decks
+- Offline-Modus (PWA + cached Items)
+- Video-Format (Kling 3.0 oder Veo-basiert, nur Premium)
+
+**Explizit NICHT im MVP:** Social Feed, Kommentare, User-Generated-Content, Gruppen, Leaderboards, Kurse, Zertifikate, Browser-Extension, Push-Notifications (kommen in V2). Jedes nicht-gebaute Feature ist 1 gebautes MVP-Feature mehr.
+
+## 4. Technischer Stack: bewusste Solo-Dev-Entscheidungen
+
+Alle Entscheidungen optimieren auf **Solo-Dev + Claude Code + Startup-Ambition** – also: wenig Services jonglieren, predictable Kosten, schneller Schritt zu Mobile. Stand April 2026.
+
+```
+Web Frontend:   Next.js 16.x (App Router, Cache Components) + React 19.2
+Styling:        Tailwind CSS v4 + shadcn/ui + Motion (framer-motion) + Embla Carousel
+State:          Zustand 5 + TanStack Query v5 + URL Search Params
+Forms:          React Hook Form + Zod
+Mobile (V3):    Expo SDK 55 + Expo Router v5 + NativeWind v4 (gleiche Tokens)
+Backend:        Next.js Server Actions + Route Handlers (Start), Hono/CF Workers ab V2 bei Bedarf
+Database:       Supabase Postgres + Drizzle ORM
+Auth:           Supabase Auth (Magic Link + Google OAuth)
+Vector:         pgvector in Supabase (bis ~5 Mio Embeddings ausreichend)
+KI Text:        Gemini 2.5 Flash-Lite (Primary, $0.10/$0.40/1M) + Claude Haiku 4.5 (Fallback/Quality)
+KI Plan+Judge:  Claude Sonnet 4.6 (1× Plan pro Thema, Judge auf 20%-Sample)
+KI Bilder:      Flux 2 Schnell ($0.015) mit Style-LoRA + Stock-First (Wikimedia/Pexels)
+KI TTS (V2):    OpenAI TTS (Budget) oder ElevenLabs Creator ($22/mo)
+Embeddings:     text-embedding-3-small oder voyage-4-lite ($0.02/1M)
+Hosting:        Vercel Pro ($20/mo) + Supabase Pro ($25/mo)
+Media Storage:  Cloudflare R2 (Zero-Egress, $0.015/GB Storage)
+Analytics:      PostHog (1M Events/mo frei, all-in-one)
+Cost-Monitoring: Helicone oder LangSmith von Tag 1
+```
+
+**Warum Next.js 16 statt Vite?** Streaming/Suspense für progressive KI-Rendering, Server Actions reduzieren Backend-Komplexität, Cache Components lösen das Feed-Caching-Problem elegant, und **Expo + Next.js ist der best-supportete Code-Sharing-Pfad** (T3 Turbo / Solito). Kritische Warnung: Next.js 16 hat Breaking Changes (`middleware.ts` → `proxy.ts`, `cacheComponents` ersetzt PPR) – vor Start einmal Upgrade-Guide nextjs.org/docs/app/guides/upgrading/version-16 lesen.
+
+**Warum Supabase statt Firebase/Convex?** Ein Service für DB + Auth + Storage + Realtime + pgvector + Edge Functions – Tool-Sprawl minimiert. Predictable $25/mo, self-hostable als Exit-Option. Firebase wäre bei einem Feed mit vielen Reads ein Kostenrisiko (NoSQL-Reads summieren sich). Convex ist toll bei Realtime-Collaboration, aber die ist bei Learny sekundär.
+
+**Warum Drizzle statt Prisma?** Type-Inferenz ohne Generate-Step, kleineres Bundle (7 KB), SQL-näher – **LLMs verstehen SQL besser als Prisma-DSL**, also Claude-Code-freundlicher. Prisma 7 (Rust-frei, WASM) ist nachgezogen, aber Drizzle ist 2026-Default.
+
+**Warum Gemini 2.5 Flash-Lite als Primary?** Mit $0.10/$0.40 pro Million Tokens die **günstigste gute Option** am Markt, 1M Context, großzügiger Free-Tier in AI Studio. Für Fakten-Karten und Quizze reicht Qualität locker. Claude Haiku 4.5 ($1/$5) als Fallback, wenn Gemini halluziniert oder bei Deep Dives mehr Tiefe nötig ist. Sonnet 4.6 nur für Plan-Call (1× pro Thema) und Judge-Pass auf 20%-Stichprobe.
+
+**Fallstricke, die einen Solo-Dev killen:**
+- Vercel Hobby ist **non-commercial** – sobald Revenue fließt, auf Pro wechseln
+- Vercel Preview Builds (Turbo default) können bei aktivem Dev $400+/mo kosten → `ignoreBuildStep` für Non-Main-Branches setzen
+- NativeWind v4 ist inkompatibel mit Reanimated v4 → auf v3 bleiben
+- Expo SDK 55 entfernt `expo-av` → `expo-audio`/`expo-video` direkt nutzen
+- ElevenLabs berechnet fehlgeschlagene Generierungen – Input-Validation vorher
+- Sora-API ist seit März 2026 **abgeschaltet** – nicht einplanen
+
+## 5. Architektur und Content-Pipeline
+
+Die Kern-Frage: **Pre-Generation vs. On-Demand.** Antwort: **Hybrid mit synchronem First-Taste + Nightly Batch-Vorrat.**
+
+**High-Level-Fluss:**
+```
+User fügt Thema hinzu
+  ↓
+[Sync, <3s]  Claude Sonnet 4.6 "Plan-Call" → 50-Item-Content-Plan 
+             (Formate, Difficulty, Angles, Prerequisites) als JSON
+  ↓
+[Sync, <3s]  Gemini Flash-Lite generiert parallel 5 "First-Taste"-Items 
+             (3× Fakten, 1× Quiz, 1× Story) → sofort im Feed
+  ↓
+[Async]      Übrige 45 Items in Batch-Queue (Anthropic/Gemini Batch API)
+             → über Nacht mit 50% Rabatt generiert
+  ↓
+[Async]      Embeddings (voyage-4-lite) für alle Items → pgvector
+  ↓
+[Async]      Judge-Pass (Sonnet 4.6) auf 20%-Stichprobe → bei Score <7 regen
+  ↓
+[Async]      Bilder: Stock-First (Wikimedia + Pexels) → Flux 2 Schnell 
+             mit Learny-Style-LoRA für Rest → R2 Upload
+  ↓
+[Ready]      50 Items liegen bereit, werden per Ranker in Feed sortiert
+```
+
+**Warum Hybrid?** Pure On-Demand-Generierung bei jedem Scroll wäre latenz-kritisch (1–3s Wartezeit pro Card killt Feed-UX) und unfassbar teuer (keine Caches, keine Batches). Pure Pre-Generation beim Topic-Add wäre zu langsam (50 Items × 2s = 100s Wartezeit) und verschwendet Geld wenn User das Thema nach 3 Items wegwischt. Der Hybrid liefert **sofortige Reaktion + günstige Masse**.
+
+**Caching-Strategie:**
+- **Prompt Caching** (Anthropic: 90% Rabatt auf Reads, Gemini: 90%, OpenAI: 90%): System-Prompt + Wikipedia-Kontext cachen (1h TTL bei Anthropic). Break-even nach 2 Reads.
+- **Topic-Cache**: Einmal generierte Items zu "Zweiter Weltkrieg" sind für alle User gültig. **Shared-Topic-Pool** in DB – wenn User 2 das gleiche Thema hinzufügt, bekommt er bestehende Items (random 50 von vielleicht schon 200 existierenden) + 10 neue. Das ist der massivste Cost-Lever.
+- **Edge-Caching** via Cloudflare R2 + CDN für Bilder
+- **Next.js Cache Components** für Feed-Rendering
+
+**Kosten-Skalierung:** Mit den Optimierungen kostet ein 50-Item-Thema realistisch **$0.20–0.70**. Bei Shared-Topic-Pool und 1.000 aktiven Usern × 3 Themen/Monat, aber nur 30% wirklich neue Themen (Rest im Pool): **≈ $200–600/Monat**. Ohne Optimierungen würde das auf $3.000–6.000 explodieren.
+
+**Fail-Safes gegen Kosten-Explosion:**
+- Helicone von Tag 1 mit Cost-Alert bei >$X/Tag
+- Rate-Limit pro User: max. 3 neue Themen/Tag (MVP), 10 (Premium)
+- Circuit-Breaker: Wenn Tages-Budget überschritten → Generation pausieren, User-Message
+- Vercel Function-Budget + Supabase Usage-Alerts
+
+## 6. Feed-Algorithmus im Detail
+
+Das ist Learnys Kern-IP. Er muss **Engagement, Lernfortschritt und Themenvielfalt** gleichzeitig balancieren.
+
+**Ranking-Score für jedes Kandidaten-Item:**
+```
+score = w_sim × cosine(user_vec, item_vec)        // Content-Match
+      + w_pop × global_engagement(item)           // warm-start Signal
+      + w_new × novelty_bonus(user, topic)        // Exploration
+      + w_srs × fsrs_due_urgency(user, item)      // Spaced Repetition
+      + w_fmt × format_diversity_bonus(last_5)    // Format-Rotation
+      + w_top × topic_diversity_bonus(last_5)     // Topic-Rotation
+      + w_dif × difficulty_match(user_level, item)
+      - p_skip × recent_skip_penalty(same_angle)
+```
+
+**Konkrete Gewichte (Start-Heuristik, wird empirisch getuned):**
+```typescript
+const WEIGHTS = {
+  sim: 0.30,   // wichtigstes Signal nach Onboarding
+  pop: 0.10,   // warm-start, fade out nach 20 Swipes
+  new: 0.15,   // Exploration
+  srs: 0.20,   // fällige Review-Items haben Vorrang
+  fmt: 0.10,   // Diversität Format
+  top: 0.10,   // Diversität Topic  
+  dif: 0.05,
+}
+```
+
+**Pseudocode Ranker:**
+```typescript
+async function getNextFeedItems(userId: string, count = 20) {
+  const user = await getUser(userId)
+  const lastSeen = await getRecentInteractions(userId, limit=10)
+  const dueForReview = await getFSRSDueItems(userId)  // Spaced Rep
+  
+  // Kandidaten: Items aus User-Topics + SRS-fällige
+  const candidates = await db.query(`
+    SELECT c.*, 1 - (c.embedding <=> $1::vector) as sim
+    FROM content_items c
+    JOIN user_topics ut ON ut.topic_id = c.topic_id
+    WHERE ut.user_id = $2 AND ut.paused = false
+      AND c.id NOT IN (SELECT item_id FROM recent_views LIMIT 200)
+    ORDER BY c.embedding <=> $1::vector  -- pgvector ANN
+    LIMIT 200
+  `, [user.profile_vec, userId])
+  
+  const scored = candidates.map(item => ({
+    ...item,
+    score: W.sim * item.sim
+         + W.pop * logNormalize(item.global_engagement)
+         + W.new * noveltyBonus(item, lastSeen)
+         + W.srs * fsrsUrgency(item, dueForReview)
+         + W.fmt * formatDiversity(item.format, lastSeen)
+         + W.top * topicDiversity(item.topic_id, lastSeen)
+         + W.dif * difficultyMatch(user.level[item.topic_id], item.difficulty)
+         - skipPenalty(item, lastSeen)
+  }))
+  
+  // ε-greedy Exploration: 10% random aus Top-50
+  const ranked = scored.sort((a,b) => b.score - a.score)
+  const exploit = ranked.slice(0, count * 0.9)
+  const explore = sampleRandom(ranked.slice(0, 50), count * 0.1)
+  return shuffle([...exploit, ...explore])
+}
+```
+
+**User-Profile-Vector-Update (EMA nach jeder Interaktion):**
+```typescript
+function updateUserVector(userVec, itemVec, signal) {
+  // signal: +1 (save), +0.5 (complete), -0.3 (quick-skip), -0.7 ("weniger davon")
+  const alpha = 0.1  // Lernrate
+  const effective = alpha * signal
+  return normalize(userVec.map((v, i) => v + effective * itemVec[i]))
+}
+```
+
+**Diversitäts-Regel (TikTok-inspiriert, hart erzwungen):**
+- Keine 2 gleiche Topics in Folge
+- Keine 3 gleichen Formate in Folge (nach 2× Quiz muss Fakt/Story/Visual kommen)
+- Maximal 4 Items vom gleichen Thema in den letzten 10 Items
+
+**Engagement-Signale werden hierarchisch gewichtet** (laut öffentlicher TikTok-Analyse):
+- **Save** (+1.0): stärkstes Positivsignal, User will zurückkommen
+- **Share** (+0.8)
+- **Full-Read + Quiz richtig** (+0.6)
+- **Quick-Skip unter 2s** (-0.7): stärkstes Negativsignal
+- **"Weniger davon"-Button** (-0.9)
+- Like allein (+0.2): schwaches Signal in TikToks Ranking, bei Learny auch
+
+**Kaltstart:** Neue User haben kein `user_vec`. Lösung: Mittelwert aller Item-Embeddings ihrer 3 Seed-Topics als Start-Profil. Nach 10–20 Swipes hat der EMA genug Signal.
+
+**Spaced Repetition via FSRS-6:** Nutzt Open-Source-Implementierung `ts-fsrs` oder `py-fsrs` (MIT). Pro User-Item-Paar werden Difficulty/Stability/Retrievability getrackt. Fällige Items werden hochgerankt – das unterscheidet Learny fundamental von reinem Entertainment-Feed. FSRS-6 ist 20–30% effizienter als SM-2 (Expertium-Benchmark auf 350M Reviews).
+
+## 7. KI-Content-Generierung: Pipeline und Prompts
+
+**Zwei-Stufen-Generierung** ist Best Practice: erst Plan, dann Items.
+
+**Stufe 1 – Plan-Call (1× pro Thema, Claude Sonnet 4.6):**
+```xml
+<task>Erstelle einen 50-Item-Content-Plan für das Lernthema "{topic}".
+Ziel: Lerner ohne Vorwissen soll nach allen 50 Items ein solides 
+Verständnis haben und motiviert bleiben.</task>
+
+<requirements>
+- Format-Mix: 40% fact_card, 25% quiz, 15% mini_story, 10% deep_dive, 10% visual
+- Difficulty-Mix: 30% easy, 50% medium, 20% hard (progressiv)
+- Angles rotieren: chronologisch, kausal, kontrafaktisch, vergleichend, 
+  Persona, Fehlkonzept-Widerlegung, ELI5, Zahl-des-Tages
+- Jedes Item hat sub_aspect, prerequisites[], learning_objective
+</requirements>
+
+<source_material>
+{WIKIPEDIA_TOP_5_ARTICLES_FOR_TOPIC}  <!-- cache_control: ephemeral -->
+</source_material>
+
+<output_schema>JSON Array of 50 {format, sub_aspect, angle, difficulty, 
+learning_objective, prerequisites[], source_hint}</output_schema>
+```
+
+**Stufe 2 – Item-Calls (50× parallel, Gemini 2.5 Flash-Lite oder Claude Haiku 4.5):**
+Shared System-Prompt wird gecached (90% Rabatt), nur der Format-spezifische Task-Block variiert. Fünf konkrete Format-Templates (siehe ausführliche Versionen unten):
+
+**Format 1 – Fakten-Karte:**
+```json
+{
+  "hook": "Die Sowjetunion verlor mehr Menschen als alle anderen Alliierten zusammen.",
+  "fact": "Ca. 27 Mio. sowjetische Tote vs. ~870k bei USA+UK+Frankreich.",
+  "context": "Das entspricht 14% der Vorkriegsbevölkerung der UdSSR.",
+  "source_hint": "Wikipedia: World War II casualties",
+  "confidence": "high",
+  "tags": ["ww2", "casualties", "eastern-front"]
+}
+```
+
+**Format 2 – Quiz (MC, 4 Optionen, 1 korrekt, 3 plausible Distraktoren):**
+```json
+{
+  "question": "Warum eröffnete Hitler 1941 trotz laufendem Westfront-Krieg die Ostfront?",
+  "options": ["Rohstoffe und 'Lebensraum'", "Stalin drohte mit Angriff", 
+              "Japan drängte darauf", "Italien forderte es"],
+  "correct_index": 0,
+  "explanation": "Hitlers 'Generalplan Ost' zielte auf Getreide, Öl und Siedlungsraum.",
+  "common_misconception": "Präventivkrieg-These (Suworow) ist in der Forschung widerlegt.",
+  "difficulty": "medium",
+  "bloom_level": "understand"
+}
+```
+
+**Format 3 – Mini-Story (150 Wörter, Präsens, sinnlich):**
+```json
+{
+  "title": "Stalingrad, November 1942",
+  "story": "Der Schnee knirscht unter Pavels Stiefeln... [150 Wörter]",
+  "historical_accuracy_notes": ["Dialoge plausibel rekonstruiert, nicht dokumentiert",
+                                 "Operation Uranus startete 19.11.1942"],
+  "themes": ["eastern-front", "urban-warfare"]
+}
+```
+
+**Format 4 – Deep Dive (250–350 Wörter):** Hook → Kontext → Kern-Einsicht → Konsequenz → offene Frage.
+
+**Format 5 – Visual Explainer:** JSON mit `image_prompt` (Flux-/Imagen-Prompt mit Style-Token), `caption` und bis zu 4 `annotations` mit (x%, y%)-Koordinaten für Frontend-Overlay.
+
+**Structured Outputs (JSON Schema) sind Pflicht** – Claude seit Nov 2025 GA via `output_config.format`, OpenAI `response_format`, Gemini `responseSchema`. Schema-Match-Quote 99.7–99.9%.
+
+**Halluzinations-Guard (vier Lagen):**
+1. **RAG auf Wikipedia-Dumps** – top-5 Artikel pro Thema als Context (prompt-cached!). dumps.wikimedia.org täglich aktualisiert.
+2. **`confidence`-Feld im Schema erzwingen** – bei `low` automatisch regenerieren.
+3. **Judge-Pass** (Sonnet 4.6) auf 20%-Stichprobe mit Rubric (Korrektheit, Klarheit, Lern-Wert 1–10). Items <7 verwerfen.
+4. **Deterministische Templates für High-Risk-Felder** – Jahreszahlen/Namen aus Wikidata SPARQL statt LLM.
+
+**Bilder: Vier-Stufen-Kaskade:**
+1. **Stock-First**: Embeddings-Match Titel↔Wikimedia/Pexels/Unsplash Caption. Trefferquote 30–50% bei historischem/realem Content.
+2. **Flux 2 Schnell** ($0.015) mit Learny-Style-LoRA (einmaliges $8-Training auf 20 Referenzbildern) – Default für generierten Content.
+3. **Flux 2 Dev** ($0.025) für branding-relevante Items.
+4. **Flux 2 Pro** ($0.055) oder Imagen 4 ($0.04) nur für 1–2 "Hero"-Items pro Thema.
+5. **Diagramme programmatisch**: D3/Chart.js/Mermaid statt generieren – präziser, editierbar, 0 Kosten.
+
+**Kosten-Kalkulation pro 50-Item-Thema:**
+
+| Szenario | Text | Bilder | Total |
+|---|---|---|---|
+| **Optimistisch** (Gemini Flash-Lite + 40% Stock + LoRA) | $0.02 | $0.20 | **≈ $0.22** |
+| **Realistisch** (Haiku 4.5 + Cache + Batch + Flux Schnell) | $0.11 | $0.53 | **≈ $0.64** |
+| **Premium** (Sonnet Judge + Imagen 4 Standard) | $0.30 | $1.00 | **≈ $1.30** |
+| **Worst-Case** (kein Cache, kein Batch, Flux Pro überall) | $0.75 | $1.50 | **≈ $2.25** |
+
+## 8. Datenbank-Schema (Postgres + Drizzle)
+
+```typescript
+// schema.ts (Drizzle)
+import { pgTable, uuid, text, timestamp, integer, real, 
+         jsonb, boolean, vector, index } from 'drizzle-orm/pg-core'
+
+export const users = pgTable('users', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  email: text('email').unique().notNull(),
+  handle: text('handle').unique(),
+  createdAt: timestamp('created_at').defaultNow(),
+  streakCount: integer('streak_count').default(0),
+  streakLastDay: timestamp('streak_last_day'),
+  profileVec: vector('profile_vec', { dimensions: 1536 }),
+  tier: text('tier').default('free'),  // free | premium
+  dailyGenBudgetUsed: real('daily_gen_budget_used').default(0),
+})
+
+export const topics = pgTable('topics', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  slug: text('slug').unique().notNull(),          // "zweiter-weltkrieg"
+  title: text('title').notNull(),
+  description: text('description'),
+  wikipediaUrl: text('wikipedia_url'),
+  embedding: vector('embedding', { dimensions: 1536 }),
+  itemCount: integer('item_count').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+}, t => ({ embIdx: index('topic_emb_idx').using('hnsw', t.embedding.op('vector_cosine_ops')) }))
+
+export const userTopics = pgTable('user_topics', {
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
+  topicId: uuid('topic_id').references(() => topics.id, { onDelete: 'cascade' }),
+  addedAt: timestamp('added_at').defaultNow(),
+  paused: boolean('paused').default(false),
+  masteryLevel: real('mastery_level').default(0),  // 0..1, wird per FSRS aggregiert
+  priority: real('priority').default(1),           // User kann boosten
+}, t => ({ pk: primaryKey({columns: [t.userId, t.topicId]}) }))
+
+export const contentItems = pgTable('content_items', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  topicId: uuid('topic_id').references(() => topics.id),
+  format: text('format').notNull(),  // fact_card | quiz | mini_story | deep_dive | visual
+  difficulty: text('difficulty'),    // easy | medium | hard
+  subAspect: text('sub_aspect'),
+  angle: text('angle'),              // chronologisch | kontrafaktisch | ...
+  payload: jsonb('payload').notNull(),   // format-spezifischer JSON-Body
+  imageUrl: text('image_url'),           // R2 URL
+  imageSource: text('image_source'),     // 'stock:wikimedia' | 'gen:flux-schnell' | ...
+  sourceHint: text('source_hint'),
+  confidence: text('confidence'),    // high | medium | low
+  judgeScore: real('judge_score'),   // 0..10 vom Sonnet-Judge
+  embedding: vector('embedding', { dimensions: 1536 }),
+  globalImpressions: integer('global_impressions').default(0),
+  globalSaves: integer('global_saves').default(0),
+  globalCompletes: integer('global_completes').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+  generatedBy: text('generated_by'), // 'gemini-2.5-flash-lite' | 'claude-haiku-4.5'
+  generationCostUsd: real('generation_cost_usd'),
+}, t => ({ 
+  embIdx: index('content_emb_idx').using('hnsw', t.embedding.op('vector_cosine_ops')),
+  topicIdx: index('content_topic_idx').on(t.topicId),
+}))
+
+export const userInteractions = pgTable('user_interactions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: uuid('user_id').references(() => users.id),
+  itemId: uuid('item_id').references(() => contentItems.id),
+  kind: text('kind').notNull(), // view | complete | save | share | skip_fast | less | like | quiz_correct | quiz_wrong
+  dwellMs: integer('dwell_ms'),
+  createdAt: timestamp('created_at').defaultNow(),
+}, t => ({ 
+  userTimeIdx: index('inter_user_time_idx').on(t.userId, t.createdAt.desc()),
+  itemIdx: index('inter_item_idx').on(t.itemId),
+}))
+
+export const srsState = pgTable('srs_state', {
+  userId: uuid('user_id').references(() => users.id),
+  itemId: uuid('item_id').references(() => contentItems.id),
+  difficulty: real('difficulty'),     // FSRS D
+  stability: real('stability'),       // FSRS S
+  lastReview: timestamp('last_review'),
+  nextDue: timestamp('next_due'),
+  reviewCount: integer('review_count').default(0),
+  lapses: integer('lapses').default(0),
+}, t => ({ 
+  pk: primaryKey({columns: [t.userId, t.itemId]}),
+  dueIdx: index('srs_due_idx').on(t.userId, t.nextDue),
+}))
+
+export const generationJobs = pgTable('generation_jobs', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  topicId: uuid('topic_id').references(() => topics.id),
+  requestedBy: uuid('requested_by').references(() => users.id),
+  status: text('status'),  // queued | planning | batched | complete | failed
+  planJson: jsonb('plan_json'),
+  batchId: text('batch_id'),  // Anthropic/OpenAI Batch-ID
+  itemsGenerated: integer('items_generated').default(0),
+  costUsd: real('cost_usd').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+  completedAt: timestamp('completed_at'),
+})
+```
+
+**Row-Level-Security-Policies** (Supabase): `users` nur self-select, `user_topics` nur self, `user_interactions` nur insert+select-self, `srs_state` nur self. `content_items` und `topics` sind global lesbar (Shared-Pool!), nur Service-Role kann schreiben.
+
+## 9. UI/UX-Konzept
+
+**Feed ist das gesamte Produkt.** Design-Ziel: in 60 Sekunden versteht jeder was Learny ist.
+
+**Feed-Layout (Mobile-Web-First, 100vh):**
+- CSS scroll-snap-type: `y mandatory` – jede Card nimmt volle Viewport-Höhe ein
+- Swipe-up = nächste Card, Swipe-right = save, Swipe-left = "weniger davon"
+- Unten: drei Buttons (Save • Like • Share) + Topic-Tag (tappable → Topic-Detail)
+- Oben: kleine Progress-Bar (Position in aktueller Topic-Sequence, nicht in globalem Feed)
+- Kein Chrome, kein Nav – reine Card
+
+**Card-Designs (shadcn/ui + Tailwind v4):**
+- **Fact-Card**: Hero-Image (oder Solid-Color mit Emoji), Hook als H1, Fakt als großer Text, Context klein darunter, Source-Hint als Footer-Mikro
+- **Quiz-Card**: Frage oben, 4 Optionen als große Tap-Targets, nach Antwort färben (grün/rot) + Explanation-Drawer von unten
+- **Story-Card**: Text-zentriert, optional Hintergrund-Bild mit Gradient-Overlay, Paragraph-Animationen via Motion
+- **Deep-Dive-Card**: scrollbar innerhalb der Card (nested scroll), "Read more"-Indicator, Takeaway-Box am Ende
+- **Visual-Card**: Full-bleed Image mit getappten Overlay-Annotations (Tap zeigt Explanation)
+
+**Onboarding-Flow (max. 90 Sekunden, 3 Steps):**
+1. **Value-Prop-Screen**: 1-Satz-Erklärung + Demo-Feed-Loop (3 gefakte Cards auto-swipend)
+2. **Topic-Picker**: 12 Kategorie-Chips (Geschichte, Wissenschaft, Philosophie, Kunst, ...) → User tappt 2–3. Plus prominenter "+"-Button: *"Eigenes Thema eingeben"* → Freitext mit Autocomplete (Wikipedia-gestützt, zeigt während Tippens passende Artikel).
+3. **Account-Screen**: Email Magic Link oder Google OAuth. Skip-to-Feed erlaubt (Anonymous-Session, später konvertierbar).
+
+**Topic-Management-Screen:** Liste mit Topic-Cards (Titel, Progress-Balken, letzte 3 Items als Mini-Preview, Swipe-left = pause, Swipe-right-delete). Plus-Button fix oben.
+
+**Profil/Progress:** Streak-Flame (Tage), gesammelte Themen, Quiz-Accuracy pro Topic, gespeicherte Items als sekundärer Feed. Keep it simple – kein Over-Gamification im MVP.
+
+**Gamification-Dosis (MVP):**
+- **Streaks** (wie Duolingo, aber ohne "Duo-Guilt" – max. 1 Push/Tag)
+- **XP pro Complete + Quiz-Korrekt** → Level 1..100 (rein kosmetisch)
+- **Tagesziel** (5/10/20 Items, User-wählbar im Onboarding)
+- **Kein** Leaderboard, keine Ligen, kein Hearts-System im MVP – zuviel Overhead.
+
+**Animations-Prinzip:** Motion (framer-motion) nur auf Card-Enter (fade+slide-up, 200ms) und auf Interactions (Tap-Feedback, 100ms). **Keine** kontinuierlichen Animationen (Battery + Performance auf Mobile).
+
+## 10. Monetarisierung
+
+**Monetize NIE vor Product-Market-Fit.** Erst Retention-Kurve flach (D7 >25%, D30 >12%), dann Paywall. Reihenfolge: (1) MVP bauen, (2) 500 Beta-User, (3) Retention messen, (4) PMF-Signal, (5) dann Premium-Tier.
+
+**Free Tier (großzügig = Trust):**
+- Bis 5 Topics gleichzeitig
+- 50 Items/Tag Feed-Limit (reicht für 15–30 Min Konsum)
+- Standard-Stimme (OpenAI TTS) wenn Audio aktiviert
+- Alle Content-Formate außer Deep-Dive
+
+**Premium "Learny Plus" ($6.99/Mo oder $49/Jahr):**
+- Unlimited Topics
+- Kein Feed-Limit
+- Priorisierte Content-Generierung (neue Themen in <30s statt im Nightly-Batch)
+- Deep-Dive-Format freigeschaltet
+- Stimme wählbar (ElevenLabs Premium-Voices)
+- Offline-Modus (cached Items)
+- Kein "Generated by AI"-Badge (kosmetisch)
+- Export: Saved-Items als Anki-Deck, PDF, Markdown
+
+**Premium "Learny Pro" ($14.99/Mo, V3):**
+- Alles aus Plus
+- Video-Format (Kling 3.0 / Veo, 5–10 Videos/Tag)
+- Custom Stil-LoRA pro User (eigenes Branding für Lehrer/Creator)
+- API-Zugriff (für Power-User mit eigenem Workflow)
+
+**Unit Economics (Modellrechnung, 1.000 aktive User):**
+- Conversion-Annahme Freemium: 4–6% → 40–60 Plus-Subs = **$280–$420 MRR**
+- Kosten: Hosting $50 + KI-Generierung (bei Shared-Pool) ~$300 = $350/Mo
+- **Gross Margin bei dieser Größe: knapp positiv** (Break-even ca. 1.500 aktive User)
+- LTV-Schätzung: Plus-User bleibt 6 Mo → $42 LTV; bei CAC <$10 (organic+TikTok-Marketing) funktioniert das
+
+**Warum ist das realistisch?** Imprint und Blinkist verlangen $80–150/Jahr, Brilliant $150/Jahr – Learnys $49/Jahr ist deutlich günstiger bei größerer Content-Fülle (unlimited Topics vs. fester Katalog). Duolingo hat 8.5% Paid-Conversion (11.5M Paid / 135M MAU) – aber sprachliche Spezifität. Realistisch für Learny: 3–6% in Jahr 1.
+
+**Kein Monetization-Pfad im MVP**: Kein Freemium-Lock, kein Countdown, kein Timer. Vertrauensvorsprung ist strategisch wichtiger als kurzfristige MRR. Imprints Trustpilot-1.9/5 wegen "easy-start-hard-cancel" ist Warnung genug.
+
+**Alternative Revenue-Streams (V3+):** B2C-Gift-Subscriptions, B2B-Lizenz für Schulen/Corporate-L&D (5Mins.ai-Positionierung, deutlich höhere ACVs), Affiliate für Bücher/Kurse passend zu gelernten Topics.
+
+## 11. Roadmap und konkrete Claude-Code-Schritte
+
+### Phase 1 – MVP in 4 Wochen
+
+**Woche 1 – Fundament und Topic-Pipeline**
+Tag 1: Repo initialisieren (`pnpm create next-app@latest learny --typescript --tailwind --app`), Supabase-Projekt aufsetzen, `.env` strukturieren, Tailwind v4 konfigurieren, shadcn/ui init. Drizzle mit Schema aus §7 aufsetzen, `drizzle-kit push` gegen Supabase.
+Tag 2–3: Supabase Auth konfigurieren (Magic Link + Google OAuth), RLS-Policies schreiben, Middleware (`proxy.ts`) für Session-Handling.
+Tag 4–5: Topic-Add-Flow: Server Action nimmt Freitext, erzeugt Slug, ruft Wikipedia-API für top-5-Artikel, speichert in `topics`-Tabelle, triggert `generationJobs`-Entry.
+Tag 6–7: Plan-Call-Worker (Supabase Edge Function oder Next.js Route Handler): nimmt `topic_id`, läuft Sonnet-4.6-Plan-Call mit gecachten Wikipedia-Excerpts, speichert `planJson`. First-Taste-Generator: parallel 5 Gemini-Flash-Lite-Calls für sofortige Items.
+
+**Woche 2 – Feed-View und Batch-Generation**
+Tag 8–9: Feed-Page (`/app/feed/page.tsx`) mit vertikaler scroll-snap, shadcn-Card-Component pro Format (fact, quiz, story), Loading-States via Suspense.
+Tag 10–11: Interaktions-Endpoints (view, save, skip, like, quiz-answer) als Server Actions, schreibt in `user_interactions`.
+Tag 12–14: Batch-Worker: nimmt offene `generationJobs`, submittet Anthropic Batch API mit allen 45 Restitems, Cron (Supabase Cron oder Vercel Cron) pollt alle 15 Min, bei Complete → parsen, Embeddings (OpenAI text-embedding-3-small), in `content_items` schreiben.
+
+**Woche 3 – Algorithmus und SRS**
+Tag 15–17: Ranker-Funktion (§6) als Route Handler, pgvector HNSW-Index setup, `getNextFeedItems(userId, 20)` tested mit Fake-Interaction-Daten.
+Tag 18–20: FSRS-Integration via `ts-fsrs` npm-Package, `srsState`-Updates nach jeder Quiz-Antwort + View, Due-Items-Query.
+Tag 21: User-Vector-EMA-Update nach jeder Interaktion, Profile-Vec-Initialisierung nach 3 Seed-Topics.
+
+**Woche 4 – Polish und Beta-Launch**
+Tag 22–23: Onboarding-Screens, Streak-Logic, Profile-Screen.
+Tag 24–25: Helicone-Integration, Cost-Monitoring-Dashboard in Supabase (einfache SQL-View), Rate-Limits, Circuit-Breaker.
+Tag 26–27: PostHog integrieren, wichtigste Events tracken (topic_added, feed_start, item_view, item_save, item_skip, quiz_correct, ...).
+Tag 28: Beta-Deploy auf Vercel, 20 Personen einladen, feedback loop.
+
+### Phase 2 – Growth und Differenzierung (Monate 2–3)
+
+Bilder-Pipeline (Stock-First + Flux 2 Schnell mit Learny-Style-LoRA, R2-Upload), Deep-Dive- und Visual-Format, TTS auf Swipe, Share-Link mit OG-Card (Viraleffekt), Quiz-Analytics, Premium-Paywall (Stripe + RevenueCat für Mobile-Readiness), Browser-Extension "Zu Learny hinzufügen" (Chromium + Firefox).
+
+### Phase 3 – Mobile Apps (Monate 4–6)
+
+Monorepo-Umbau (Turborepo): `apps/web` (Next.js) + `apps/mobile` (Expo SDK 55) + `packages/api` + `packages/db` + `packages/ui`. Mobile-Feed mit React Native + Reanimated v3 für Gesten (NativeWind v4 kompatibel), Expo Router v5 File-based. Code-Sharing realistisch bei 40–50% (API, Types, Business-Logic, State, Validierungen geshared; UI großteils native).
+
+### Erste konkrete Schritte für die nächste Claude-Code-Session
+
+Direkt nach `git init`:
+
+```bash
+# 1. Next.js 16 Scaffold
+pnpm create next-app@latest learny --typescript --tailwind --app --src-dir --import-alias "@/*"
+cd learny
+
+# 2. Core dependencies
+pnpm add @supabase/supabase-js @supabase/ssr
+pnpm add drizzle-orm postgres
+pnpm add -D drizzle-kit
+pnpm add @anthropic-ai/sdk openai @google/generative-ai
+pnpm add zod react-hook-form @hookform/resolvers
+pnpm add zustand @tanstack/react-query
+pnpm add framer-motion embla-carousel-react
+pnpm add ts-fsrs
+pnpm add posthog-js posthog-node
+pnpm add helicone
+
+# 3. shadcn/ui init (Tailwind v4-ready)
+pnpm dlx shadcn@latest init
+pnpm dlx shadcn@latest add card button input toast dialog drawer sonner
+
+# 4. Directory structure erstellen
+mkdir -p src/app/{feed,topics,profile,auth} \
+         src/lib/{ai,db,algo,srs,supabase} \
+         src/components/{feed,cards,onboarding,ui} \
+         drizzle
+```
+
+**Nächste Files, die Claude Code erstellen soll (in genau dieser Reihenfolge):**
+1. `src/lib/db/schema.ts` – komplettes Drizzle-Schema aus §7
+2. `drizzle.config.ts` + `.env.local` Template
+3. `src/lib/supabase/{client,server,middleware}.ts` – Supabase-SSR-Setup
+4. `proxy.ts` (statt `middleware.ts` – Next.js 16 Breaking Change!)
+5. `src/lib/ai/providers.ts` – Unified Interface für Anthropic/OpenAI/Gemini mit Model-Router aus §6
+6. `src/lib/ai/prompts/{plan,factCard,quiz,story,deepDive,visual}.ts` – Prompt-Templates aus §6
+7. `src/lib/ai/generateTopic.ts` – Plan-Call + First-Taste + Batch-Submit
+8. `src/lib/algo/ranker.ts` – Feed-Ranker aus §5
+9. `src/lib/srs/fsrs.ts` – FSRS-Wrapper
+10. `src/app/api/topics/route.ts` – Topic-Add-Endpoint
+11. `src/app/feed/page.tsx` + `src/components/feed/FeedContainer.tsx` – vertikaler scroll-snap
+12. `src/components/cards/{FactCard,QuizCard,StoryCard}.tsx`
+13. `src/app/api/interactions/route.ts` – User-Interaction-Tracker
+14. `src/app/(auth)/login/page.tsx` – Magic-Link-Login
+
+**Kritische Environment-Variablen (`.env.local`):**
+```
+DATABASE_URL=                    # Supabase Postgres Direct
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=       # nur Server
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+GOOGLE_AI_API_KEY=
+HELICONE_API_KEY=
+POSTHOG_KEY=
+R2_ACCESS_KEY_ID=                # für V2 (Bilder)
+R2_SECRET_ACCESS_KEY=
+DAILY_GEN_BUDGET_USD=20          # Circuit-Breaker
+```
+
+## 12. Risiken und Gegenmaßnahmen
+
+**Kosten-Explosion bei KI-Generierung** ist das Top-Risiko für Solo-Devs. Ohne Caching + Batch + Shared-Pool sind $3.000–6.000/Mo bei 1.000 Usern realistisch; mit Optimierungen $200–600. **Gegenmaßnahme:** Helicone von Tag 1, Circuit-Breaker bei $X/Tag, Rate-Limit pro User, Shared-Topic-Pool aggressiv nutzen.
+
+**Content-Qualität und Halluzinationen** können Vertrauen sofort zerstören – ein falsches Datum im "Zweiter Weltkrieg"-Thema wird in App-Store-Reviews gnadenlos zitiert. **Gegenmaßnahme:** Vier-Lagen-Guard (Wikipedia-RAG + Confidence-Feld + Judge-Pass + Wikidata-Facts für Jahreszahlen/Namen), sichtbare Source-Hints in jeder Card, User-Report-Button ("Fakt falsch?").
+
+**Retention ist das härteste Problem bei Lern-Apps.** Duolingos Streak-Mechanik ist so aggressiv weil Lern-Motivation brüchig ist. **Gegenmaßnahme:** FSRS-basierte Review-Items als "Dopamin-Momente" (User freut sich, Gelerntes zu bestätigen), Streak + Tagesziel + Share-Mechanik für externe Motivation, aber bewusst keine "Duo-Guilt"-Pushes (max. 1/Tag).
+
+**Copyright und Quellen** bei Wikipedia-gestützter Generierung. Wikipedia-Texte sind CC-BY-SA – **Learny darf daraus lernen/paraphrasieren, muss aber Source-Hint zeigen**. Bei generierten Bildern: Flux/Imagen-Outputs sind lizenz-frei, aber Training-Data-Ansprüche (Getty vs. Stability) noch ungeklärt – defensiv bleiben, keine Real-People-Portraits generieren, Wikimedia Commons für historische Figuren nutzen.
+
+**Differenzierung von Imprint, 5Mins.ai und zukünftigen Konkurrenten.** Learnys Moat ist **EdTech-Domänen-Wissen + User-Topics**. Imprint wird nicht plötzlich User-Generated erlauben (es bricht ihr Katalog-Modell), 5Mins.ai ist B2B-gelockt, OpenAI/Meta bauen Entertainment-Feeds ohne Retention-Optimierung. **Gegenmaßnahme:** Kommunikation klar auf "Du bestimmst den Lehrplan" und "Wissen, das hängenbleibt" (FSRS-Messaging), Brand-Trust durch Transparenz bei Quellen/Preisen.
+
+**Namens- und Markenrisiko** (siehe §2) – größtes *vermeidbares* Risiko. **Gegenmaßnahme:** Vor erstem öffentlichen Commit umbenennen, TM-Check durch IP-Anwalt, Premium-Domain kaufen.
+
+**Platform-Abhängigkeit (KI-APIs).** Wenn Anthropic/Google die Preise verdoppeln oder ein Modell abkündigen (wie Sora März 2026, Claude Haiku 3 April 2026), muss Learny switchen können. **Gegenmaßnahme:** Unified-Provider-Interface in `src/lib/ai/providers.ts` so bauen, dass Modell-Wechsel ein Config-Flag ist, nicht ein Rewrite.
+
+## 13. Konklusion: Was dieser Plan ändert
+
+Das Konzept "TikTok-Feed für selbst gewählte Lernthemen" hat einen echten, verteidigbaren Markt – kein einziger Consumer-Wettbewerber füllt diese Nische, obwohl die Bausteine (LLMs, Spaced Repetition, Feed-UX) alle existieren. Der entscheidende Insight ist **nicht** die Feed-Mechanik oder die KI-Generierung – beides wird Commodity. Der Moat ist die **Kombination aus User-Topics + Format-Rotation + FSRS-Ranking + Trust-Layer**, die nur eine Lern-fokussierte App bauen würde, nicht ein generischer AI-Content-Feed.
+
+Für einen Solo-Dev mit Claude Code ist der MVP in **4 Wochen** machbar, wenn drei Regeln gelten: radikaler Scope-Cut (keine Social-Features, kein Video, keine Mobile-App im MVP), disziplinierte Cost-Engineering-Praxis von Tag 1 (Prompt-Caching, Batch-API, Shared-Topic-Pool, Helicone-Alerts) und klare Messaging-Position ("Du bestimmst, was du lernst"). Bei $50–100 fixen Monatskosten + variablen $200–600 bei 1.000 aktiven Usern bleibt die Economics-Logik positiv auf Startup-Niveau – ausreichend für den Weg zu Series-A-Readiness.
+
+Der einzige strategische Fehler, der jetzt noch vermeidbar wäre: den Namen "Learny" zu behalten. Alles andere – Tech-Stack, Architektur, Prompt-Design, Roadmap – ist in diesem Plan entschieden. Zeit zu bauen.
