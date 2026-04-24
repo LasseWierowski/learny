@@ -16,26 +16,81 @@ interface FactCardProps {
 
 export function FactCard({ payload, topicTitle }: FactCardProps) {
   return (
-    <div className="h-full flex flex-col justify-between p-6 bg-zinc-900 text-white">
-      <div className="space-y-1">
-        <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '2rem',
+        background: 'var(--white)',
+        borderRadius: 20,
+        overflow: 'hidden',
+      }}
+    >
+      {/* Header row */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'auto' }}>
+        <span
+          style={{
+            fontSize: 10,
+            fontWeight: 700,
+            letterSpacing: '0.10em',
+            textTransform: 'uppercase',
+            color: 'var(--brand)',
+          }}
+        >
           {topicTitle}
+        </span>
+        <span
+          style={{
+            fontSize: 10,
+            fontWeight: 600,
+            letterSpacing: '0.07em',
+            textTransform: 'uppercase',
+            color: 'var(--brand)',
+            background: 'var(--brand-soft)',
+            padding: '3px 9px',
+            borderRadius: 'var(--r-pill)',
+          }}
+        >
+          Fact
         </span>
       </div>
 
-      <div className="space-y-4 flex-1 flex flex-col justify-center">
-        <h2 className="text-2xl font-bold leading-snug">{payload.hook}</h2>
-        <p className="text-lg text-zinc-200 leading-relaxed">{payload.fact}</p>
-        <p className="text-sm text-zinc-400 leading-relaxed">{payload.context}</p>
+      {/* Main content */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '1rem', padding: '1.5rem 0' }}>
+        <h2
+          className="font-display"
+          style={{
+            fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)',
+            fontWeight: 700,
+            lineHeight: 1.3,
+            color: 'var(--ink)',
+          }}
+        >
+          {payload.hook}
+        </h2>
+        <p style={{ fontSize: '0.95rem', lineHeight: 1.7, color: 'var(--ink-2)' }}>
+          {payload.fact}
+        </p>
+        <p style={{ fontSize: '0.85rem', lineHeight: 1.65, color: 'var(--ink-3)' }}>
+          {payload.context}
+        </p>
       </div>
 
-      <div className="space-y-2">
-        {payload.tags && (
-          <div className="flex flex-wrap gap-2">
+      {/* Footer */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {payload.tags?.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {payload.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded-full"
+                style={{
+                  fontSize: 11,
+                  color: 'var(--brand)',
+                  background: 'var(--brand-soft)',
+                  padding: '3px 9px',
+                  borderRadius: 'var(--r-pill)',
+                }}
               >
                 #{tag}
               </span>
@@ -43,7 +98,7 @@ export function FactCard({ payload, topicTitle }: FactCardProps) {
           </div>
         )}
         {payload.source_hint && (
-          <p className="text-xs text-zinc-600">Source: {payload.source_hint}</p>
+          <p style={{ fontSize: 11, color: 'var(--ink-3)' }}>{payload.source_hint}</p>
         )}
       </div>
     </div>

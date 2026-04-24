@@ -31,6 +31,7 @@ export const topics = pgTable(
     slug: text('slug').unique().notNull(),
     title: text('title').notNull(),
     description: text('description'),
+    parentCategory: text('parent_category'),
     wikipediaUrl: text('wikipedia_url'),
     embedding: vector('embedding', { dimensions: 1536 }),
     itemCount: integer('item_count').default(0),
@@ -44,12 +45,14 @@ export const topics = pgTable(
 export const userTopics = pgTable(
   'user_topics',
   {
-    userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }),
-    topicId: uuid('topic_id').references(() => topics.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    topicId: uuid('topic_id').notNull().references(() => topics.id, { onDelete: 'cascade' }),
     addedAt: timestamp('added_at').defaultNow(),
     paused: boolean('paused').default(false),
     masteryLevel: real('mastery_level').default(0),
     priority: real('priority').default(1),
+    contentTypes: jsonb('content_types').$type<string[]>().default(['fact_card', 'quiz', 'mini_story']),
+    specializations: text('specializations'),
   },
   (t) => ({
     pk: primaryKey({ columns: [t.userId, t.topicId] }),
@@ -104,8 +107,8 @@ export const userInteractions = pgTable(
 export const srsState = pgTable(
   'srs_state',
   {
-    userId: uuid('user_id').references(() => users.id),
-    itemId: uuid('item_id').references(() => contentItems.id),
+    userId: uuid('user_id').notNull().references(() => users.id),
+    itemId: uuid('item_id').notNull().references(() => contentItems.id),
     difficulty: real('difficulty'),
     stability: real('stability'),
     lastReview: timestamp('last_review'),

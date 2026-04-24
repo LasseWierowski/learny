@@ -27,7 +27,11 @@ export async function updateSession(request: NextRequest) {
 
   const isAuthRoute = request.nextUrl.pathname.startsWith('/auth')
   const isLoginPage = request.nextUrl.pathname === '/login'
-  const isPublicRoute = isAuthRoute || isLoginPage || request.nextUrl.pathname === '/'
+  const isPublicRoute =
+    isAuthRoute ||
+    isLoginPage ||
+    request.nextUrl.pathname === '/' ||
+    request.nextUrl.pathname.startsWith('/api/auth')
 
   if (!user && !isPublicRoute) {
     const url = request.nextUrl.clone()

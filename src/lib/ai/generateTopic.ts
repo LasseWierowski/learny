@@ -103,15 +103,20 @@ export async function generateTopicContent(topicTitle: string): Promise<Generate
   const planRaw = await generatePlan({
     prompt: buildPlanPrompt(topicTitle, wikipediaContext),
     systemPrompt: PLAN_SYSTEM_PROMPT,
-    maxTokens: 4096,
+    maxTokens: 8192,
   })
 
   let plan: PlanItem[] = []
   try {
     const jsonMatch = planRaw.match(/\[[\s\S]*\]/)
     if (jsonMatch) plan = JSON.parse(jsonMatch[0])
-  } catch {
-    plan = []
+  } catch (err) {
+    console.error('[generateTopic] plan JSON parse failed:', err, '\nRaw (first 500):', planRaw.slice(0, 500))
+  }
+
+  if (plan.length === 0) {
+    console.error('[generateTopic] plan is empty for topic:', topicTitle, '\nRaw length:', planRaw.length)
+    throw new Error(`Plan generation returned 0 items for topic: ${topicTitle}`)
   }
 
   // Generate 5 first-taste items in parallel

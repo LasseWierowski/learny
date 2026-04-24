@@ -1,5 +1,7 @@
 'use client'
 
+import { Info } from 'lucide-react'
+
 interface StoryCardPayload {
   title: string
   story: string
@@ -14,34 +16,101 @@ interface StoryCardProps {
 
 export function StoryCard({ payload, topicTitle }: StoryCardProps) {
   return (
-    <div className="h-full flex flex-col justify-between p-6 bg-zinc-900 text-white overflow-y-auto">
-      <div className="space-y-1">
-        <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-          {topicTitle} · Story
+    <div
+      style={{
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '2rem',
+        background: 'var(--white)',
+        borderRadius: 20,
+        overflow: 'hidden',
+      }}
+    >
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'auto' }}>
+        <span
+          style={{
+            fontSize: 10,
+            fontWeight: 700,
+            letterSpacing: '0.10em',
+            textTransform: 'uppercase',
+            color: 'var(--amber)',
+          }}
+        >
+          {topicTitle}
+        </span>
+        <span
+          style={{
+            fontSize: 10,
+            fontWeight: 600,
+            letterSpacing: '0.07em',
+            textTransform: 'uppercase',
+            color: 'var(--amber)',
+            background: 'var(--amber-soft)',
+            padding: '3px 9px',
+            borderRadius: 'var(--r-pill)',
+          }}
+        >
+          Story
         </span>
       </div>
 
-      <div className="flex-1 flex flex-col justify-center space-y-4 py-4">
-        <h2 className="text-xl font-bold">{payload.title}</h2>
-        <p className="text-base text-zinc-200 leading-relaxed whitespace-pre-wrap">
+      {/* Story content */}
+      <div
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+          gap: '0.75rem',
+          padding: '1rem 0',
+          overflowY: 'auto',
+        }}
+      >
+        <h2
+          className="font-display"
+          style={{ fontSize: 'clamp(1.1rem, 2vw, 1.35rem)', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.3 }}
+        >
+          {payload.title}
+        </h2>
+        <p
+          className="font-display"
+          style={{
+            fontSize: '0.9rem',
+            lineHeight: 1.8,
+            color: 'var(--ink-2)',
+            fontStyle: 'italic',
+          }}
+        >
           {payload.story}
         </p>
       </div>
 
-      <div className="space-y-2">
-        {payload.historical_accuracy_notes && payload.historical_accuracy_notes.length > 0 && (
-          <div className="text-xs text-zinc-500 space-y-1 border-t border-zinc-800 pt-2">
+      {/* Footer */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {payload.historical_accuracy_notes?.length ? (
+          <div style={{ borderTop: '1px solid var(--divider)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
             {payload.historical_accuracy_notes.map((note, i) => (
-              <p key={i}>※ {note}</p>
+              <p key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, fontSize: 11, color: 'var(--ink-3)' }}>
+                <Info size={11} color="var(--amber)" style={{ flexShrink: 0, marginTop: 1 }} />
+                {note}
+              </p>
             ))}
           </div>
-        )}
-        {payload.themes && (
-          <div className="flex flex-wrap gap-2">
+        ) : null}
+        {payload.themes?.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {payload.themes.map((theme) => (
               <span
                 key={theme}
-                className="text-xs bg-zinc-800 text-zinc-400 px-2 py-1 rounded-full"
+                style={{
+                  fontSize: 11,
+                  color: 'var(--amber)',
+                  background: 'var(--amber-soft)',
+                  padding: '3px 9px',
+                  borderRadius: 'var(--r-pill)',
+                }}
               >
                 #{theme}
               </span>
